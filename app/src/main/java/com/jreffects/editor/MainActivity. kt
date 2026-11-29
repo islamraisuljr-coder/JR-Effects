@@ -1,0 +1,56 @@
+
+package com.jreffects.editor
+
+import android.app.Activity
+import android.os.Bundle
+import android.graphics.Color
+import android.view.Gravity
+import android.widget.*
+
+class MainActivity : Activity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        window.statusBarColor = Color.rgb(12, 12, 18)
+        window.navigationBarColor = Color.BLACK
+
+        val root = LinearLayout(this)
+        root.orientation = LinearLayout.VERTICAL
+        root.setPadding(18, 24, 18, 18)
+        root.setBackgroundColor(Color.rgb(12, 12, 18))
+
+        fun addText(text: String, size: Float, color: Int) {
+            val view = TextView(this)
+            view.text = text
+            view.textSize = size
+            view.setTextColor(color)
+            view.setPadding(8, 14, 8, 14)
+            root.addView(view)
+        }
+
+        addText("JR EFFECTS", 28f, Color.WHITE)
+        addText("Professional Mobile Editor", 14f, Color.LTGRAY)
+        addText("PREVIEW WINDOW", 16f, Color.WHITE)
+
+        val preview = TextView(this)
+        preview.text = "Your Preview"
+        preview.gravity = Gravity.CENTER
+        preview.textSize = 20f
+        preview.setTextColor(Color.LTGRAY)
+        preview.setBackgroundColor(Color.rgb(28, 28, 38))
+
+        root.addView(preview,
+            LinearLayout.LayoutParams(
+                -1, 230
+            )
+        )
+
+        addText("TIMELINE", 18f, Color.WHITE)
+        addText("Video 1     + Add Clip", 14f, Color.CYAN)
+        addText("Audio 1     + Add Audio", 14f, Color.LTGRAY)
+        addText("Effects     Color     Layers", 14f, Color.WHITE)
+
+        setContentView(root)
+    }
+}
